@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Brand Name Generator</h2>
+
+Industry: <input id="industry"><br><br>
+Tone:
+<select id="tone">
+    <option>modern</option>
+    <option>professional</option>
+</select><br><br>
+
+<button onclick="generate()">Generate</button>
+
+<pre id="result"></pre>
+
+<script>
+async function generate() {
+    const res = await fetch("http://127.0.0.1:8000/api/generate-brand", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            industry: document.getElementById("industry").value,
+            tone: document.getElementById("tone").value
+        })
+    });
+    const data = await res.json();
+    document.getElementById("result").innerText = data.brands;
+}
+</script>
+</body>
+</html>

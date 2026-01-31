@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BizForge – AI Branding Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            color: #0d6efd;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #0d6efd;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #0b5ed7;
+        }
+
+        #result, #chatBox {
+            margin-top: 15px;
+            background: #eef1ff;
+            padding: 15px;
+            white-space: pre-line;
+            height: 220px;
+            overflow-y: auto;
+            border-radius: 4px;
+        }
+
+        hr {
+            margin: 30px 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0d6efd;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <a href="index.html">← Back to Home</a>
+
+    <h1>BizForge – AI Branding Generator</h1>
+
+    <!-- INDUSTRY DROPDOWN -->
+    <label for="industry">Industry</label>
+    <select id="industry">
+        <option>Technology</option>
+        <option>Healthcare</option>
+        <option>FinTech</option>
+        <option>EdTech</option>
+        <option>E-commerce</option>
+        <option>Real Estate</option>
+        <option>Food & Beverage</option>
+        <option>Fashion</option>
+        <option>Travel & Hospitality</option>
+        <option>AI & SaaS</option>
+    </select>
+
+    <!-- TONE DROPDOWN -->
+    <label for="tone">Tone</label>
+    <select id="tone">
+        <option>Modern</option>
+        <option>Professional</option>
+        <option>Creative</option>
+    </select>
+
+    <!-- GENERATION BUTTONS -->
+    <button onclick="generate('brand')">Generate Brand Names</button>
+    <button onclick="generate('tagline')">Generate Taglines</button>
+    <button onclick="generate('description')">Generate Brand Description</button>
+    <button onclick="generate('logo')">Generate Logo Prompt</button>
+
+    <!-- RESULT -->
+    <h3>Result</h3>
+    <div id="result">Waiting...</div>
+
+    <hr>
+
+    <!-- CHATBOT -->
+    <h2>🤖 BizForge AI Brand Consultant (Granite-Style)</h2>
+
+    <div id="chatBox"></div>
+
+    <input
+        id="chatInput"
+        placeholder="Ask branding questions (e.g., Which name suits healthcare best?)"
+    />
+
+    <button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
